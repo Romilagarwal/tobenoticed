@@ -1,6 +1,6 @@
 'use client';
 
-import { Mail, MessageCircle } from 'lucide-react';
+import { Instagram, Mail, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG } from '@/content/site';
 import { SAAZ_LINES } from '@/content/saaz';
 import { SteppedButton } from '@/components/ui/SteppedButton';
@@ -50,8 +50,9 @@ export function FinalCtaSection() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackCheckup('instagram', 'home-final-cta')}
-              className="hover:text-offwhite underline underline-offset-4 transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-offwhite underline underline-offset-4 transition-colors"
             >
+              <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
               Instagram @{SITE_CONFIG.contact.instagramHandle}
             </a>
             <a
