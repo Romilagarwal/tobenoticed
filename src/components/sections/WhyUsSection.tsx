@@ -5,7 +5,7 @@ import { SaazSprite } from '@/components/saaz/SaazSprite';
 
 export function WhyUsSection() {
   return (
-    <section id="why-us" className="bg-offwhite text-ink">
+    <section id="why-us" className="bg-dot-matrix bg-offwhite text-ink">
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:pr-12 space-y-10">
