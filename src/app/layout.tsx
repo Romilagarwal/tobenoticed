@@ -6,6 +6,7 @@ import { MotionProvider } from '@/components/layout/MotionProvider';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { StickyCheckupBar } from '@/components/layout/StickyCheckupBar';
+import { ScrollProgressBar } from '@/components/fx/ScrollProgressBar';
 import './globals.css';
 
 const inter = Inter({
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           Skip to content
         </a>
         <MotionProvider>
+          <ScrollProgressBar />
           <Navbar />
           <main id="main-content" className="flex-1">
             {children}
