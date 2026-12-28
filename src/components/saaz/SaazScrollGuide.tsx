@@ -26,7 +26,10 @@ export function SaazScrollGuide({ cues }: SaazScrollGuideProps) {
 
   useEffect(() => {
     const onScroll = () => {
-      setIsVisible(window.scrollY > 420);
+      const footer = document.querySelector('footer');
+      const footerTop = footer?.getBoundingClientRect().top ?? Infinity;
+      const nearFooter = footerTop < window.innerHeight - 24;
+      setIsVisible(window.scrollY > 420 && !nearFooter);
     };
 
     onScroll();

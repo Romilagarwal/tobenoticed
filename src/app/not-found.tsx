@@ -5,11 +5,11 @@ import { SaazSprite } from '@/components/saaz/SaazSprite';
 
 export default function NotFound() {
   return (
-    <section className="bg-ink text-offwhite py-20 sm:py-28">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center space-y-8">
+    <section className="bg-ink text-offwhite py-12 sm:py-16">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center space-y-6">
         <SteppedLabel tone="blue">404</SteppedLabel>
 
-        <div className="w-56 sm:w-64">
+        <div className="w-44 sm:w-52">
           <SaazSprite
             kind="pose"
             name="shrug"

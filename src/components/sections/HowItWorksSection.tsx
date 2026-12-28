@@ -70,20 +70,20 @@ export function HowItWorksSection() {
             <span className="text-xs font-semibold uppercase tracking-[0.08em] text-cap-grey">
               Step {activeStep.step} · saaz
             </span>
-            <div className="w-44 sm:w-52">
+            <div className="h-[220px] sm:h-[240px] w-full flex items-end justify-center">
               {activeStep.pose === 'pointing-right' ? (
                 <SaazSprite
                   kind="pose"
-                  name="pointing-right"
+                  name="pointing-left"
                   variant="outlined"
-                  className="w-full max-w-[180px] mx-auto"
+                  className="h-full w-auto object-contain"
                 />
               ) : (
                 <SaazSprite
                   kind="expression"
                   name={activeExpression}
                   variant="outlined"
-                  className="w-full"
+                  className="h-full w-auto object-contain"
                 />
               )}
             </div>

@@ -18,7 +18,7 @@ export function SampleReelsSection() {
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl">
           {SAMPLE_REELS.map((reel, index) => (
             <SaazReelCard
               key={reel.id}

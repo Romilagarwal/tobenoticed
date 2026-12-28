@@ -110,9 +110,9 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-cap-grey/15 bg-ink md:hidden"
+            className="overflow-hidden border-t border-cap-grey/15 bg-ink shadow-2xl md:hidden"
           >
-            <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-5">
+            <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 pt-5 pb-7">
               {NAV_ITEMS.map((item) => {
                 const isActive = pathname === item.href;
                 return (

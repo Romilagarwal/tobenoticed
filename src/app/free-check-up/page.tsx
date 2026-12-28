@@ -20,7 +20,7 @@ export default function FreeCheckUpPage() {
             <SteppedLabel tone="blue">Free 20-minute check-up · Contact</SteppedLabel>
             <h1 className="headline-tight text-[2.5rem] sm:text-6xl text-offwhite">
               Start with a <span className="font-italic-accent font-normal">free</span>{' '}
-              check-up.
+              <span className="whitespace-nowrap">check-up.</span>
             </h1>
             <p className="max-w-xl text-base sm:text-lg text-cap-grey leading-[1.45]">
               In 20 minutes, we show you what is missing online and one thing you can

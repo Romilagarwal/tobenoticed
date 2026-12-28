@@ -94,7 +94,7 @@ export function ServicesSection() {
                   )}
                 >
                   <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
                       <h3 className="text-xl font-bold tracking-[-0.02em] leading-tight">
                         {service.title}
                       </h3>

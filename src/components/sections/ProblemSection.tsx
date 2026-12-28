@@ -76,7 +76,7 @@ export function ProblemSection() {
                   saaz
                 </p>
                 <p className="text-sm sm:text-base font-medium leading-[1.4] max-w-xs">
-                  {isClear ? SAAZ_LINES.bestPhoto : SAAZ_LINES.problem}
+                  {isClear ? 'Now I actually know what you sell.' : SAAZ_LINES.problem}
                 </p>
               </div>
             </div>

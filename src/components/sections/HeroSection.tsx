@@ -80,7 +80,7 @@ export function HeroSection() {
               className="w-full"
             />
           </div>
-          <div className="hidden lg:block w-[360px] xl:w-[400px]">
+          <div className="hidden lg:block w-[290px] xl:w-[320px]">
             <SaazSprite
               kind="pose"
               name="pointing-left"
