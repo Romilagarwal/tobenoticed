@@ -7,6 +7,7 @@ import type { SaazExpression } from '@/content/saaz';
 import { SteppedButton } from '@/components/ui/SteppedButton';
 import { SteppedLabel } from '@/components/ui/SteppedLabel';
 import { SaazSprite } from '@/components/saaz/SaazSprite';
+import { playSfx } from '@/lib/sfx';
 import { cn } from '@/lib/utils';
 
 interface RoastCase {
@@ -99,7 +100,10 @@ export function SaazRoastSection() {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setSelectedId(item.id)}
+                  onClick={() => {
+                    playSfx('pop');
+                    setSelectedId(item.id);
+                  }}
                   className={cn(
                     'group flex items-center justify-between gap-3 px-5 py-4 text-left border transition-all duration-150 cursor-pointer',
                     isActive
