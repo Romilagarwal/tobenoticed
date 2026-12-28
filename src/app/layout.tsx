@@ -67,7 +67,11 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" className={`${inter.variable} ${dmSerifDisplay.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${dmSerifDisplay.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen flex flex-col bg-ink text-offwhite">
         <a
           href="#main-content"
