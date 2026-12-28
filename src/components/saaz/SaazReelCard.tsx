@@ -62,17 +62,17 @@ export function SaazReelCard({ reel, expression }: SaazReelCardProps) {
               </span>
             </div>
 
-            <div className="z-10 space-y-1">
+            <div className="z-10">
               <p className="text-xs font-medium text-cap-grey">{reel.shopLabel}</p>
-              <p className="text-lg font-bold tracking-[-0.02em] text-offwhite leading-tight">
-                {reel.title}
-              </p>
             </div>
           </button>
         )}
       </div>
 
-      <div className="p-5 flex-1 flex flex-col justify-between gap-2">
+      <div className="p-5 flex-1 flex flex-col justify-between gap-1.5 border-t border-cap-grey/15">
+        <p className="text-lg font-bold tracking-[-0.02em] text-offwhite leading-tight">
+          {reel.title}
+        </p>
         <p className="text-sm text-cap-grey leading-[1.45]">{reel.caption}</p>
       </div>
     </article>
