@@ -1,6 +1,5 @@
 import { SAAZ_LINES } from '@/content/saaz';
 import { HeroSection } from '@/components/sections/HeroSection';
-import { MarqueeTicker } from '@/components/fx/MarqueeTicker';
 import { SaazRoastSection } from '@/components/sections/SaazRoastSection';
 import { SaazAuditGame } from '@/components/sections/SaazAuditGame';
 import { ProblemSection } from '@/components/sections/ProblemSection';
@@ -17,9 +16,17 @@ import {
 
 const HOME_SCROLL_CUES: readonly ScrollGuideCue[] = [
   {
+    sectionId: 'hero',
+    label: 'Start',
+    expression: 'deadpan',
+    animation: 'blink',
+    line: "I'm saaz. Hit Next and I'll walk you around.",
+  },
+  {
     sectionId: 'roast',
     label: 'Excuse detector',
     expression: 'not-buying-it',
+    animation: 'side-eye',
     line: 'Tap an excuse. I have opinions.',
   },
   {
@@ -32,6 +39,7 @@ const HOME_SCROLL_CUES: readonly ScrollGuideCue[] = [
     sectionId: 'problem',
     label: 'The problem',
     expression: 'side-eye',
+    animation: 'side-eye',
     line: SAAZ_LINES.problem,
   },
   {
@@ -44,6 +52,7 @@ const HOME_SCROLL_CUES: readonly ScrollGuideCue[] = [
     sectionId: 'how-it-works',
     label: 'How it works',
     expression: 'talking',
+    animation: 'talking',
     line: 'Three steps. No buzzwords.',
   },
   {
@@ -56,6 +65,7 @@ const HOME_SCROLL_CUES: readonly ScrollGuideCue[] = [
     sectionId: 'sample-work',
     label: 'Sample work',
     expression: 'approves',
+    animation: 'approves',
     line: 'Tap a reel if you want to see the tone.',
   },
   {
@@ -68,6 +78,7 @@ const HOME_SCROLL_CUES: readonly ScrollGuideCue[] = [
     sectionId: 'check-up',
     label: 'Book check-up',
     expression: 'approves',
+    animation: 'approves',
     line: SAAZ_LINES.bookingReady,
   },
 ];
@@ -76,7 +87,6 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <MarqueeTicker tone="blue" />
       <SaazRoastSection />
       <SaazAuditGame />
       <ProblemSection />
