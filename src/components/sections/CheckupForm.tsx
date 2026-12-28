@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -20,6 +20,13 @@ type CheckupFormValues = z.infer<typeof checkupSchema>;
 
 export function CheckupForm() {
   const [submitted, setSubmitted] = useState<CheckupFormValues | null>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (submitted && successRef.current) {
+      successRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [submitted]);
 
   const {
     register,
@@ -42,7 +49,10 @@ export function CheckupForm() {
 
   if (submitted) {
     return (
-      <div className="bg-ink text-offwhite border border-cap-grey/20 p-7 sm:p-10 space-y-6 text-center">
+      <div
+        ref={successRef}
+        className="scroll-mt-24 bg-ink text-offwhite border border-cap-grey/20 p-7 sm:p-10 space-y-6 text-center"
+      >
         <div className="flex justify-center">
           <div className="w-36 sm:w-40">
             <SaazSprite
