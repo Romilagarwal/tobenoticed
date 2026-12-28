@@ -2,6 +2,7 @@ import { SAAZ_LINES } from '@/content/saaz';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { MarqueeTicker } from '@/components/fx/MarqueeTicker';
 import { SaazRoastSection } from '@/components/sections/SaazRoastSection';
+import { SaazAuditGame } from '@/components/sections/SaazAuditGame';
 import { ProblemSection } from '@/components/sections/ProblemSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
@@ -17,24 +18,58 @@ import {
 const HOME_SCROLL_CUES: readonly ScrollGuideCue[] = [
   {
     sectionId: 'roast',
+    label: 'Excuse detector',
     expression: 'not-buying-it',
     line: 'Tap an excuse. I have opinions.',
   },
-  { sectionId: 'problem', expression: 'side-eye', line: SAAZ_LINES.problem },
-  { sectionId: 'services', expression: 'reading', line: SAAZ_LINES.servicesDefault },
+  {
+    sectionId: 'page-check',
+    label: '15-sec check',
+    expression: 'reading',
+    line: 'Score your page in 15 seconds.',
+  },
+  {
+    sectionId: 'problem',
+    label: 'The problem',
+    expression: 'side-eye',
+    line: SAAZ_LINES.problem,
+  },
+  {
+    sectionId: 'services',
+    label: 'Services',
+    expression: 'reading',
+    line: SAAZ_LINES.servicesDefault,
+  },
   {
     sectionId: 'how-it-works',
+    label: 'How it works',
     expression: 'talking',
     line: 'Three steps. No buzzwords.',
   },
-  { sectionId: 'why-us', expression: 'deadpan', line: SAAZ_LINES.bestPhoto },
+  {
+    sectionId: 'why-us',
+    label: 'Why us',
+    expression: 'deadpan',
+    line: SAAZ_LINES.bestPhoto,
+  },
   {
     sectionId: 'sample-work',
+    label: 'Sample work',
     expression: 'approves',
     line: 'Tap a reel if you want to see the tone.',
   },
-  { sectionId: 'saaz-moment', expression: 'eye-roll', line: SAAZ_LINES.moment },
-  { sectionId: 'check-up', expression: 'approves', line: SAAZ_LINES.bookingReady },
+  {
+    sectionId: 'saaz-moment',
+    label: 'saaz says',
+    expression: 'eye-roll',
+    line: SAAZ_LINES.moment,
+  },
+  {
+    sectionId: 'check-up',
+    label: 'Book check-up',
+    expression: 'approves',
+    line: SAAZ_LINES.bookingReady,
+  },
 ];
 
 export default function HomePage() {
@@ -43,6 +78,7 @@ export default function HomePage() {
       <HeroSection />
       <MarqueeTicker tone="blue" />
       <SaazRoastSection />
+      <SaazAuditGame />
       <ProblemSection />
       <ServicesSection />
       <HowItWorksSection />
