@@ -1,5 +1,7 @@
 import { SAAZ_LINES } from '@/content/saaz';
 import { HeroSection } from '@/components/sections/HeroSection';
+import { MarqueeTicker } from '@/components/fx/MarqueeTicker';
+import { SaazRoastSection } from '@/components/sections/SaazRoastSection';
 import { ProblemSection } from '@/components/sections/ProblemSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
@@ -13,6 +15,11 @@ import {
 } from '@/components/saaz/SaazScrollGuide';
 
 const HOME_SCROLL_CUES: readonly ScrollGuideCue[] = [
+  {
+    sectionId: 'roast',
+    expression: 'not-buying-it',
+    line: 'Tap an excuse. I have opinions.',
+  },
   { sectionId: 'problem', expression: 'side-eye', line: SAAZ_LINES.problem },
   { sectionId: 'services', expression: 'reading', line: SAAZ_LINES.servicesDefault },
   {
@@ -34,6 +41,8 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <MarqueeTicker tone="blue" />
+      <SaazRoastSection />
       <ProblemSection />
       <ServicesSection />
       <HowItWorksSection />
