@@ -111,16 +111,50 @@ export function SaazScrollGuide({ cues }: SaazScrollGuideProps) {
     <>
       <nav
         aria-label="saaz story rail"
-        className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2 glass-panel px-2 py-3"
+        className="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2 glass-panel px-2 py-3"
       >
-        <div className="w-8 h-8 overflow-hidden mb-1">
+        <button
+          type="button"
+          onClick={() => {
+            playSfx('pop');
+            setIsOpen((prev) => !prev);
+          }}
+          aria-expanded={isOpen}
+          aria-label={isOpen ? 'Collapse saaz note' : 'Open saaz note'}
+          className="relative w-8 h-8 overflow-hidden mb-1 cursor-pointer"
+        >
           <SaazSprite
             kind="expression"
             name={activeCue.expression}
             variant="outlined"
             className="w-8"
           />
-        </div>
+        </button>
+        <AnimatePresence mode="wait">
+          {isOpen ? (
+            <motion.div
+              key={activeCue.sectionId}
+              initial={{ opacity: 0, x: 8 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 6 }}
+              transition={{ duration: 0.16 }}
+              className="stepped-box absolute right-14 top-0 w-56 bg-cap-navy border border-cap-grey/25 p-3.5 text-offwhite shadow-lg"
+            >
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close saaz note"
+                className="absolute top-2 right-2 text-cap-grey hover:text-offwhite cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-electric-cyan mb-1">
+                saaz · {activeCue.label}
+              </p>
+              <p className="text-xs leading-[1.45] pr-3">{activeCue.line}</p>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
         {cues.map((cue, idx) => {
           const isActive = idx === activeIndex;
           return (
@@ -150,7 +184,7 @@ export function SaazScrollGuide({ cues }: SaazScrollGuideProps) {
 
       <aside
         aria-label="saaz guide"
-        className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end gap-2"
+        className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end gap-2 xl:hidden"
       >
         <AnimatePresence mode="wait">
           {isOpen ? (
