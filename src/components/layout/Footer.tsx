@@ -11,7 +11,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-cap-grey/15 bg-ink text-offwhite">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-16 pb-28 sm:pt-20 md:pb-20">
         <div className="grid gap-12 md:grid-cols-12 md:items-end">
           <div className="md:col-span-6 space-y-5">
             <Link href="/" aria-label="tobenoticed home" className="inline-block">
