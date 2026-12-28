@@ -52,6 +52,7 @@ export function SaazSprite(props: SaazSpriteProps) {
       width={meta.width}
       height={meta.height}
       priority={priority}
+      decoding={priority ? 'sync' : 'async'}
       unoptimized
       draggable={false}
       className={cn('pixel-art select-none pointer-events-none block h-auto', className)}
