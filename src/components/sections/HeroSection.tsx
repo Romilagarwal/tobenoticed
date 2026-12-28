@@ -1,14 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDown, Sparkles } from 'lucide-react';
+import { ArrowDown, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { SITE_CONFIG } from '@/content/site';
+import { SAAZ_ANIMATIONS } from '@/content/saaz';
 import { SteppedButton } from '@/components/ui/SteppedButton';
 import { PixelEye } from '@/components/ui/PixelEye';
 import { SaazSprite } from '@/components/saaz/SaazSprite';
 import { DynamicBackdrop } from '@/components/fx/DynamicBackdrop';
+import { isSfxEnabled, playSfx, setSfxEnabled } from '@/lib/sfx';
 import { cn } from '@/lib/utils';
 
 const HERO_MOODS = [
@@ -48,10 +50,29 @@ const HERO_MOODS = [
 
 export function HeroSection() {
   const [moodIdx, setMoodIdx] = useState(0);
+  const [soundOn, setSoundOn] = useState(() => isSfxEnabled());
   const currentMood = HERO_MOODS[moodIdx] ?? HERO_MOODS[0];
 
+  useEffect(() => {
+    const preload = () => {
+      for (const anim of Object.values(SAAZ_ANIMATIONS)) {
+        const img = new window.Image();
+        img.src = anim.src;
+      }
+    };
+    const timer = window.setTimeout(preload, 300);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const cycleMood = () => {
+    playSfx('pop');
     setMoodIdx((prev) => (prev + 1) % HERO_MOODS.length);
+  };
+
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    setSfxEnabled(next);
   };
 
   return (
@@ -83,6 +104,20 @@ export function HeroSection() {
               </span>
               Open for free 20-min check-ups
             </span>
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-pressed={soundOn}
+              aria-label={soundOn ? 'Mute pixel sound effects' : 'Enable pixel sound effects'}
+              className="glass-panel stepped-box-sm inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-cap-grey hover:text-offwhite transition-colors cursor-pointer"
+            >
+              {soundOn ? (
+                <Volume2 className="h-3.5 w-3.5 text-electric-cyan" aria-hidden="true" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              {soundOn ? 'SFX on' : 'SFX off'}
+            </button>
           </motion.div>
 
           <motion.h1
@@ -147,7 +182,10 @@ export function HeroSection() {
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => setMoodIdx(index)}
+                    onClick={() => {
+                      playSfx('blip');
+                      setMoodIdx(index);
+                    }}
                     className={cn(
                       'stepped-box-sm px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer',
                       active
