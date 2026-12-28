@@ -92,7 +92,8 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-cap-grey/15 pt-6 text-xs text-cap-grey sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {SITE_CONFIG.name}. All rights reserved.
+            © <span suppressHydrationWarning>{year}</span> {SITE_CONFIG.name}. All
+            rights reserved.
           </p>
           <div className="flex items-center gap-6">
             {FOOTER_LEGAL_LINKS.map((item) => (
