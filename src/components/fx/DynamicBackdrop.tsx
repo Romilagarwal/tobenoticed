@@ -54,7 +54,7 @@ export function DynamicBackdrop() {
       <div className="bg-pixel-grid absolute inset-0 opacity-80" />
 
       <div
-        className="animate-pulse-glow absolute inset-0"
+        className="absolute inset-0"
         style={{
           background:
             'radial-gradient(520px circle at 88% 12%, rgba(47, 107, 255, 0.24), transparent 65%), radial-gradient(460px circle at 10% 88%, rgba(110, 168, 255, 0.14), transparent 68%)',
