@@ -28,7 +28,7 @@ export function MarqueeTicker({ tone = 'blue', className }: MarqueeTickerProps) 
         className,
       )}
     >
-      <div className="marquee-track flex items-center gap-8">
+      <div className="marquee-track flex items-center gap-8 pr-8">
         {[...ITEMS, ...ITEMS].map((text, index) => (
           <div
             key={`${text}-${index}`}
