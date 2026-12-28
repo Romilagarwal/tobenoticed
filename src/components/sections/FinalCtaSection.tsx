@@ -7,7 +7,6 @@ import { SAAZ_LINES } from '@/content/saaz';
 import { SteppedButton } from '@/components/ui/SteppedButton';
 import { SteppedLabel } from '@/components/ui/SteppedLabel';
 import { SaazSprite } from '@/components/saaz/SaazSprite';
-import { DynamicBackdrop } from '@/components/fx/DynamicBackdrop';
 import { buildEmailUrl, buildWhatsAppUrl } from '@/lib/utils';
 import { trackCheckup } from '@/lib/analytics';
 
@@ -17,7 +16,18 @@ export function FinalCtaSection() {
       id="check-up"
       className="relative bg-ink text-offwhite border-t border-offwhite/10 pt-20 pb-0 sm:pt-28 overflow-hidden"
     >
-      <DynamicBackdrop />
+      <div
+        aria-hidden="true"
+        className="bg-pixel-grid pointer-events-none absolute inset-0 opacity-50"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(540px circle at 82% 72%, rgba(47, 107, 255, 0.22), transparent 68%)',
+        }}
+      />
 
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-end lg:px-8">
         <motion.div
