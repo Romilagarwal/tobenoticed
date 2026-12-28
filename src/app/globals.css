@@ -110,29 +110,8 @@
 }
 
 .glass-panel {
-  background: rgba(22, 27, 40, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(244, 242, 236, 0.12);
-}
-
-@keyframes marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 28s linear infinite;
-}
-
-.marquee-wrap:hover .marquee-track {
-  animation-play-state: paused;
+  background: rgba(18, 22, 34, 0.92);
+  border: 1px solid rgba(244, 242, 236, 0.11);
 }
 
 @keyframes float-slow {
@@ -147,22 +126,6 @@
 
 .animate-float-slow {
   animation: float-slow 5.5s ease-in-out infinite;
-}
-
-@keyframes pulse-glow {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.06);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 7s ease-in-out infinite;
 }
 
 @keyframes scan-line {
@@ -183,9 +146,7 @@
     scroll-behavior: auto;
   }
 
-  .marquee-track,
   .animate-float-slow,
-  .animate-pulse-glow,
   .animate-scan-line {
     animation: none !important;
   }
