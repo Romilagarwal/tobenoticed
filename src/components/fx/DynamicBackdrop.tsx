@@ -1,62 +1,76 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 
 export function DynamicBackdrop() {
-  const pointerX = useMotionValue(50);
-  const pointerY = useMotionValue(30);
-  const smoothX = useSpring(pointerX, { stiffness: 90, damping: 24, mass: 0.5 });
-  const smoothY = useSpring(pointerY, { stiffness: 90, damping: 24, mass: 0.5 });
-  const [hasPointer, setHasPointer] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    let rafId = 0;
+    let nextX = 50;
+    let nextY = 30;
+
+    const commit = () => {
+      rafId = 0;
+      node.style.setProperty('--mx', `${nextX.toFixed(1)}%`);
+      node.style.setProperty('--my', `${nextY.toFixed(1)}%`);
+    };
+
     const onMove = (event: MouseEvent) => {
-      if (!hasPointer) setHasPointer(true);
-      pointerX.set((event.clientX / window.innerWidth) * 100);
-      pointerY.set((event.clientY / window.innerHeight) * 100);
+      const rect = node.getBoundingClientRect();
+      if (event.clientY < rect.top - 120 || event.clientY > rect.bottom + 120) {
+        return;
+      }
+      nextX = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
+      nextY = ((event.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(commit);
+      }
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
-  }, [hasPointer, pointerX, pointerY]);
-
-  const spotlight = useMotionTemplate`radial-gradient(640px circle at ${smoothX}% ${smoothY}%, rgba(47, 107, 255, 0.22), transparent 65%)`;
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
+      style={
+        {
+          '--mx': '62%',
+          '--my': '36%',
+        } as React.CSSProperties
+      }
     >
       <div className="bg-pixel-grid absolute inset-0 opacity-80" />
 
       <div
-        className="animate-pulse-glow absolute -top-28 -right-24 h-[420px] w-[420px] rounded-full blur-3xl"
+        className="animate-pulse-glow absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle, rgba(47, 107, 255, 0.34) 0%, rgba(47, 107, 255, 0.04) 65%, transparent 100%)',
+            'radial-gradient(520px circle at 88% 12%, rgba(47, 107, 255, 0.24), transparent 65%), radial-gradient(460px circle at 10% 88%, rgba(110, 168, 255, 0.14), transparent 68%)',
         }}
       />
 
       <div
-        className="animate-pulse-glow absolute bottom-10 -left-32 h-[340px] w-[340px] rounded-full blur-3xl"
+        className="absolute inset-0"
         style={{
-          animationDelay: '2.5s',
           background:
-            'radial-gradient(circle, rgba(110, 168, 255, 0.20) 0%, transparent 70%)',
-        }}
-      />
-
-      <motion.div
-        className="absolute inset-0 transition-opacity duration-500"
-        style={{
-          background: spotlight,
-          opacity: hasPointer ? 1 : 0.65,
+            'radial-gradient(560px circle at var(--mx) var(--my), rgba(47, 107, 255, 0.22), transparent 62%)',
         }}
       />
 
       <div
-        className="absolute inset-x-0 bottom-0 h-32"
+        className="absolute inset-x-0 bottom-0 h-28"
         style={{
           background: 'linear-gradient(to top, #0b0c12 0%, transparent 100%)',
         }}
