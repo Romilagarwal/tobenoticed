@@ -24,7 +24,7 @@ export default function NotFound() {
           This page didn&apos;t get <span className="italic text-cobalt">noticed.</span>
         </h1>
         <p className="text-base text-graphite max-w-sm">
-          Calm down — the rest of the site works fine.
+          Good news — the rest of the site works fine.
         </p>
 
         <div className="flex flex-wrap justify-center gap-3 pt-2">

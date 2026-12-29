@@ -79,7 +79,7 @@ export default function AuditPage() {
               No pitch deck. Just what we <span className="italic">saw.</span>
             </h2>
             <p className="text-sm sm:text-base text-paper/85">
-              Only mention what we saw ourselves, and never guess lost sales.
+              We only mention what we saw ourselves, and we never guess lost sales.
             </p>
           </div>
 

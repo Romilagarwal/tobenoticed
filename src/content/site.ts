@@ -130,7 +130,7 @@ export const AUDIT_AREAS = [
     title: 'Two similar businesses',
     tag: 'Internal note',
     checks: [
-      'What does each do better? Kept strictly for our own context — never roasted publicly.',
+      'What each does better. Kept strictly for our own notes.',
     ],
   },
 ] as const;

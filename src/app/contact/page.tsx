@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Instagram, Mail, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG } from '@/content/site';
 import { buildEmailUrl, buildInstagramUrl, buildWhatsAppUrl } from '@/lib/utils';
 import { SelfCheckScene } from '@/components/sections/SelfCheckScene';
@@ -69,7 +69,7 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className="group rounded-[1.5rem] border border-line bg-paper p-7 space-y-3 hover:border-cobalt transition-colors"
               >
-                <ArrowUpRight className="h-5 w-5 text-cobalt" aria-hidden="true" />
+                <Instagram className="h-5 w-5 text-cobalt" aria-hidden="true" />
                 <p className="font-bold text-xl text-ink">Instagram</p>
                 <p className="text-sm text-graphite">
                   DM @{SITE_CONFIG.contact.instagram} with your shop name and city.
@@ -77,7 +77,7 @@ export default function ContactPage() {
               </a>
             ) : (
               <div className="rounded-[1.5rem] border border-dashed border-line bg-ice p-7 space-y-2">
-                <ArrowUpRight className="h-5 w-5 text-cobalt" aria-hidden="true" />
+                <Instagram className="h-5 w-5 text-cobalt" aria-hidden="true" />
                 <p className="font-bold text-xl text-ink">Instagram</p>
                 <p className="text-sm text-graphite">
                   Set <code className="font-mono text-xs">NEXT_PUBLIC_INSTAGRAM</code> in
