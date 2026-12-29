@@ -44,11 +44,24 @@ export function ScrollPastScene() {
         },
       );
 
-      gsap.from('.scroll-ad-card', {
-        y: 80,
-        rotate: -3,
+      gsap.from('.scroll-copy-in', {
+        x: -56,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.72,
+        ease: 'power3.out',
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: '.scroll-ad-stage',
+          start: 'top 78%',
+        },
+      });
+
+      gsap.from('.scroll-ad-card', {
+        x: 72,
+        y: 60,
+        rotate: 6,
+        opacity: 0,
+        duration: 0.78,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: '.scroll-ad-stage',
@@ -57,13 +70,14 @@ export function ScrollPastScene() {
       });
 
       gsap.from('.exactly-stamp', {
-        scale: 0.78,
+        scale: 0.65,
+        rotation: -6,
         opacity: 0,
-        duration: 0.55,
-        ease: 'back.out(1.7)',
+        duration: 0.6,
+        ease: 'back.out(1.9)',
         scrollTrigger: {
           trigger: '.scroll-ad-stage',
-          start: 'top 62%',
+          start: 'top 66%',
         },
       });
     }, sectionRef);
@@ -92,18 +106,18 @@ export function ScrollPastScene() {
       <div className="scroll-ad-stage bg-ink text-paper py-16 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-paper/65">
+            <p className="scroll-copy-in text-xs font-bold uppercase tracking-[0.14em] text-paper/65">
               The scroll-past
             </p>
-            <h2 className="font-display text-4xl sm:text-6xl leading-[0.98] text-paper">
+            <h2 className="scroll-copy-in font-display text-4xl sm:text-6xl leading-[0.98] text-paper">
               You just scrolled past an ad. What was it{' '}
               <span className="italic text-sky">for?</span>
             </h2>
-            <p className="exactly-stamp font-display italic text-6xl sm:text-7xl lg:text-8xl leading-none text-cobalt pt-1">
+            <p className="exactly-stamp font-display italic text-6xl sm:text-7xl lg:text-8xl leading-none text-cobalt pt-1 inline-block">
               Exactly.
             </p>
-            <p className="text-base sm:text-lg text-paper/80 max-w-md leading-[1.5]">
-              It was probably a good product too. We build agencies around one rule:
+            <p className="scroll-copy-in text-base sm:text-lg text-paper/80 max-w-md leading-[1.5]">
+              It was probably a good product too. We built this agency around one rule:
               look properly before anything is made, so being good is enough.
             </p>
           </div>
