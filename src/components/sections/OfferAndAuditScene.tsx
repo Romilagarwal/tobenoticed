@@ -12,7 +12,6 @@ import {
   PRIORITY_ORDER,
 } from '@/content/site';
 import { SaazSprite } from '@/components/saaz/SaazSprite';
-import { DraggableSticker } from '@/components/fx/DraggableSticker';
 import { cn } from '@/lib/utils';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -86,30 +85,6 @@ export function OfferAndAuditScene() {
           },
         },
       );
-
-      const drifts = [
-        { sel: '.offer-chip-1', y: -90, r: -14 },
-        { sel: '.offer-chip-2', y: 78, r: 16 },
-        { sel: '.offer-chip-3', y: -120, r: 12 },
-        { sel: '.offer-chip-4', y: 92, r: -15 },
-      ];
-      for (const d of drifts) {
-        gsap.fromTo(
-          d.sel,
-          { y: -d.y * 0.45, rotation: -d.r * 0.5 },
-          {
-            y: d.y,
-            rotation: d.r,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.75,
-            },
-          },
-        );
-      }
     }, sectionRef);
 
     return () => mm.revert();
@@ -143,38 +118,6 @@ export function OfferAndAuditScene() {
         </span>
       </div>
 
-      <div className="offer-chip-1 hidden lg:block absolute top-20 right-[8%] z-30">
-        <DraggableSticker baseRotate={7}>
-          <span className="stepped-pill inline-block bg-ink px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-paper shadow-lg">
-            Buying #1
-          </span>
-        </DraggableSticker>
-      </div>
-
-      <div className="offer-chip-2 hidden lg:block absolute top-[46%] left-[3%] z-30">
-        <DraggableSticker baseRotate={-9}>
-          <span className="inline-block rounded-full border border-cobalt/30 bg-sky px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-cobalt shadow-md">
-            No fluff
-          </span>
-        </DraggableSticker>
-      </div>
-
-      <div className="offer-chip-3 hidden md:block absolute bottom-20 left-[12%] z-30">
-        <DraggableSticker baseRotate={-6}>
-          <span className="stepped-pill inline-block bg-cobalt px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-paper shadow-lg">
-            15-min fix
-          </span>
-        </DraggableSticker>
-      </div>
-
-      <div className="offer-chip-4 hidden md:block absolute bottom-14 right-[5%] z-30">
-        <DraggableSticker baseRotate={8}>
-          <span className="inline-block rounded-full border border-line bg-paper px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-ink shadow-md">
-            3 max
-          </span>
-        </DraggableSticker>
-      </div>
-
       <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start">
         <div className="offer-left-panel lg:col-span-6 space-y-8">
           <div className="space-y-4">
@@ -198,7 +141,6 @@ export function OfferAndAuditScene() {
                   <button
                     type="button"
                     aria-expanded={isOpen}
-                    data-cursor="OPEN"
                     onClick={() => setOpenPillar(isOpen ? '' : pillar.id)}
                     className="group w-full flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
@@ -283,7 +225,6 @@ export function OfferAndAuditScene() {
               <button
                 type="button"
                 role="tab"
-                data-cursor="TAB"
                 aria-selected={fileTab === 'audit'}
                 onClick={() => {
                   setFileTab('audit');
@@ -301,7 +242,6 @@ export function OfferAndAuditScene() {
               <button
                 type="button"
                 role="tab"
-                data-cursor="TAB"
                 aria-selected={fileTab === 'call'}
                 onClick={() => {
                   setFileTab('call');
@@ -327,7 +267,6 @@ export function OfferAndAuditScene() {
                       <button
                         key={area.id}
                         type="button"
-                        data-cursor="CHECK"
                         onClick={() => {
                           setActiveAreaId(area.id);
                           popSaaz();
@@ -409,7 +348,6 @@ export function OfferAndAuditScene() {
               </p>
               <Link
                 href="/audit"
-                data-cursor="OPEN"
                 className="stepped-pill inline-flex items-center gap-2 bg-paper px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-cobalt hover:bg-sky transition-colors"
               >
                 See full audit
