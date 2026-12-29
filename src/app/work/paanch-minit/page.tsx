@@ -117,8 +117,8 @@ export default function PaanchMinitPage() {
             Start with a free 20-minute check-up. No prices on the page, no pitch deck.
           </p>
           <div className="pt-2">
-            <MagneticButton href="/#check" size="lg">
-              Check my business
+            <MagneticButton href="/contact" size="lg">
+              Request a free check-up
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </MagneticButton>
           </div>
