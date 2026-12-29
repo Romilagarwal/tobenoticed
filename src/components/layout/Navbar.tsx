@@ -73,8 +73,8 @@ export function Navbar() {
 
           <div className="flex items-center gap-3">
             <div className="hidden sm:block">
-              <MagneticButton href="/#check" size="sm">
-                Check my business
+              <MagneticButton href="/contact" size="sm">
+                Book a check-up
               </MagneticButton>
             </div>
 
