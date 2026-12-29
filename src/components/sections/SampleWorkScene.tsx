@@ -1,18 +1,66 @@
 'use client';
 
-import { useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { SaazSprite } from '@/components/saaz/SaazSprite';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function SampleWorkScene() {
+  const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLAnchorElement>(null);
   const [cursor, setCursor] = useState<{ x: number; y: number; active: boolean }>({
     x: 0,
     y: 0,
     active: false,
   });
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = gsap.context(() => {
+      gsap.from('.work-head-in', {
+        x: -50,
+        opacity: 0,
+        duration: 0.72,
+        ease: 'power3.out',
+        stagger: 0.1,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 78%' },
+      });
+      gsap.from('.work-shot-left', {
+        x: -48,
+        y: 36,
+        rotate: -4,
+        opacity: 0,
+        duration: 0.78,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.work-card-wrap', start: 'top 78%' },
+      });
+      gsap.from('.work-shot-right', {
+        x: 48,
+        y: -28,
+        rotate: 4,
+        opacity: 0,
+        duration: 0.78,
+        ease: 'power3.out',
+        delay: 0.08,
+        scrollTrigger: { trigger: '.work-card-wrap', start: 'top 78%' },
+      });
+      gsap.from('.work-peek-in', {
+        y: 44,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'back.out(1.6)',
+        delay: 0.18,
+        scrollTrigger: { trigger: '.work-card-wrap', start: 'top 76%' },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const onMove = (event: MouseEvent<HTMLAnchorElement>) => {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -26,12 +74,13 @@ export function SampleWorkScene() {
 
   return (
     <section
+      ref={sectionRef}
       id="work"
-      className="relative bg-ink text-paper py-20 sm:py-28 lg:py-32 overflow-x-clip"
+      className="relative bg-ink text-paper py-20 sm:py-28 lg:py-32 overflow-hidden"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 space-y-12">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-3">
+          <div className="work-head-in space-y-3">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-sky">
               Sample work
             </p>
@@ -39,15 +88,15 @@ export function SampleWorkScene() {
               Made-up brands. <span className="italic text-cobalt">Real effort.</span>
             </h2>
           </div>
-          <p className="text-sm text-paper/75 max-w-xs leading-[1.5]">
+          <p className="work-head-in text-sm text-paper/75 max-w-xs leading-[1.5]">
             Sample campaign for a fictional snack brand. Food photos were made with AI.
           </p>
         </div>
 
-        <div className="relative pt-10">
+        <div className="work-card-wrap relative pt-10">
           <div
             aria-hidden="true"
-            className="hidden sm:block absolute left-10 -top-2 z-20 w-[86px] pointer-events-none"
+            className="work-peek-in hidden sm:block absolute left-10 -top-2 z-20 w-[86px] pointer-events-none"
           >
             <SaazSprite
               kind="pose"
@@ -87,7 +136,7 @@ export function SampleWorkScene() {
               </div>
 
               <div className="lg:col-span-7 grid grid-cols-2 gap-3 p-4 sm:p-6 order-1 lg:order-2 bg-[#141721]">
-                <div className="aspect-[4/5] overflow-hidden rounded-2xl">
+                <div className="work-shot-left aspect-[4/5] overflow-hidden rounded-2xl">
                   <Image
                     src="/work/paanch-minit/01-cover.webp"
                     alt="paanch minit packets cover"
@@ -97,7 +146,7 @@ export function SampleWorkScene() {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="aspect-[4/5] overflow-hidden rounded-2xl">
+                <div className="work-shot-right aspect-[4/5] overflow-hidden rounded-2xl">
                   <Image
                     src="/work/paanch-minit/02-idea.webp"
                     alt="paanch minit empty bowl idea sequence"
