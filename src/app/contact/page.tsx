@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { ArrowUpRight, Instagram, Mail, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG } from '@/content/site';
 import { buildEmailUrl, buildInstagramUrl, buildWhatsAppUrl } from '@/lib/utils';
-import { SelfCheckScene } from '@/components/sections/SelfCheckScene';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -108,8 +107,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      <SelfCheckScene />
     </>
   );
 }
