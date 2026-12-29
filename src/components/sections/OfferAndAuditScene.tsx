@@ -1,0 +1,288 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowRight, Plus } from 'lucide-react';
+import {
+  AUDIT_AREAS,
+  CALL_TIMELINE,
+  PILLARS,
+  PRIORITY_ORDER,
+} from '@/content/site';
+import { SaazSprite } from '@/components/saaz/SaazSprite';
+import { cn } from '@/lib/utils';
+
+gsap.registerPlugin(ScrollTrigger);
+
+export function OfferAndAuditScene() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [openPillar, setOpenPillar] = useState<string>('story');
+  const [fileTab, setFileTab] = useState<'audit' | 'call'>('audit');
+  const [activeAreaId, setActiveAreaId] = useState<string>('buying');
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = gsap.context(() => {
+      gsap.from('.offer-left-panel', {
+        x: -36,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 76%' },
+      });
+      gsap.from('.offer-file-card', {
+        x: 36,
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 72%' },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const activeArea =
+    AUDIT_AREAS.find((item) => item.id === activeAreaId) ?? AUDIT_AREAS[0];
+
+  return (
+    <section
+      ref={sectionRef}
+      id="services"
+      className="bg-paper text-ink py-20 sm:py-28 lg:py-32 overflow-x-clip"
+    >
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start">
+        <div className="offer-left-panel lg:col-span-6 space-y-8">
+          <div className="space-y-4">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-cobalt">
+              What we do
+            </p>
+            <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.96] text-ink">
+              We look before we <span className="italic text-cobalt">post.</span>
+            </h2>
+            <p className="text-base sm:text-lg text-graphite max-w-md leading-[1.5]">
+              Three focused lanes. Nothing padded, nothing sold before we check what
+              actually needs fixing.
+            </p>
+          </div>
+
+          <div className="divide-y divide-line border-y border-line">
+            {PILLARS.map((pillar) => {
+              const isOpen = openPillar === pillar.id;
+              return (
+                <div key={pillar.id} className="py-5 sm:py-6">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenPillar(isOpen ? '' : pillar.id)}
+                    className="group w-full flex items-center justify-between gap-4 text-left cursor-pointer"
+                  >
+                    <div className="flex items-baseline gap-4">
+                      <span className="text-xs font-bold tabular-nums text-cobalt">
+                        {pillar.index}
+                      </span>
+                      <div>
+                        <span className="font-display text-3xl sm:text-4xl leading-none text-ink group-hover:text-cobalt transition-colors">
+                          {pillar.title}
+                        </span>
+                        <span className="block text-sm text-graphite mt-1">
+                          {pillar.punchline}
+                        </span>
+                      </div>
+                    </div>
+
+                    <span
+                      className={cn(
+                        'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-transform duration-200',
+                        isOpen && 'rotate-45 border-cobalt bg-cobalt text-paper',
+                      )}
+                    >
+                      <Plus className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                  </button>
+
+                  <div className="accordion-body" data-open={isOpen}>
+                    <div className="accordion-inner">
+                      <div className="pt-4 pl-8 sm:pl-9 space-y-2.5">
+                        <p className="text-sm font-semibold text-ink">
+                          {pillar.summary}
+                        </p>
+                        <ul className="space-y-1.5 text-sm text-graphite">
+                          {pillar.items.map((line) => (
+                            <li key={line} className="flex items-start gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="mt-2 h-1.5 w-1.5 shrink-0 bg-cobalt"
+                              />
+                              <span>{line}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="offer-file-card lg:col-span-6 relative">
+          <div className="rounded-[2rem] bg-cobalt text-paper p-6 sm:p-8 lg:p-10 shadow-[0_24px_64px_rgba(42,95,216,0.28)] space-y-6">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-paper/80">
+                  Check-up file
+                </p>
+                <h3 className="font-display text-3xl sm:text-4xl leading-none text-paper">
+                  Three problems. One <span className="italic">fix.</span>
+                </h3>
+              </div>
+
+              <div className="w-14 sm:w-16 shrink-0 -mt-1">
+                <SaazSprite
+                  kind="expression"
+                  name={fileTab === 'audit' ? 'reading' : 'talking'}
+                  variant="outlined"
+                  alt="saaz reviewing the check-up file"
+                  className="w-full"
+                />
+              </div>
+            </div>
+
+            <div
+              className="inline-flex rounded-full bg-ink/20 p-1"
+              role="tablist"
+              aria-label="Check-up file view"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={fileTab === 'audit'}
+                onClick={() => setFileTab('audit')}
+                className={cn(
+                  'rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer',
+                  fileTab === 'audit'
+                    ? 'bg-paper text-cobalt'
+                    : 'text-paper/85 hover:text-paper',
+                )}
+              >
+                6-point audit
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={fileTab === 'call'}
+                onClick={() => setFileTab('call')}
+                className={cn(
+                  'rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer',
+                  fileTab === 'call'
+                    ? 'bg-paper text-cobalt'
+                    : 'text-paper/85 hover:text-paper',
+                )}
+              >
+                20-min call
+              </button>
+            </div>
+
+            {fileTab === 'audit' ? (
+              <div className="space-y-5">
+                <div className="flex flex-wrap gap-2">
+                  {AUDIT_AREAS.map((area) => {
+                    const active = area.id === activeAreaId;
+                    return (
+                      <button
+                        key={area.id}
+                        type="button"
+                        onClick={() => setActiveAreaId(area.id)}
+                        className={cn(
+                          'rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
+                          active
+                            ? 'bg-ink text-paper'
+                            : 'bg-paper/15 text-paper hover:bg-paper/25',
+                        )}
+                      >
+                        {area.index} {area.title}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {activeArea ? (
+                  <div className="rounded-2xl bg-paper text-ink p-5 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-bold text-lg text-ink">
+                        {activeArea.index}. {activeArea.title}
+                      </p>
+                      <span className="rounded-full bg-sky px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-cobalt">
+                        {activeArea.tag}
+                      </span>
+                    </div>
+                    <ul className="space-y-2 text-sm text-graphite leading-[1.45]">
+                      {activeArea.checks.map((q) => (
+                        <li key={q} className="flex items-start gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-cobalt"
+                          />
+                          <span>{q}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
+                <div className="space-y-2 border-t border-paper/20 pt-4">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-paper/85">
+                    Priority order (pick only 3)
+                  </p>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-semibold text-paper">
+                    {PRIORITY_ORDER.map((item, idx) => (
+                      <span key={item} className="inline-flex items-center gap-2">
+                        <span>{item}</span>
+                        {idx < PRIORITY_ORDER.length - 1 ? (
+                          <span className="text-paper/60" aria-hidden="true">
+                            →
+                          </span>
+                        ) : null}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="divide-y divide-paper/20 border-y border-paper/20">
+                {CALL_TIMELINE.map((row) => (
+                  <div
+                    key={row.minutes}
+                    className="py-3.5 flex items-baseline gap-5 text-sm sm:text-[15px]"
+                  >
+                    <span className="w-16 shrink-0 font-bold tabular-nums text-paper">
+                      {row.minutes}m
+                    </span>
+                    <span className="text-paper/95 leading-snug">{row.step}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <p className="text-xs text-paper/85 max-w-xs">
+                Only what we saw ourselves. Never guess lost sales.
+              </p>
+              <Link
+                href="/audit"
+                className="stepped-pill inline-flex items-center gap-2 bg-paper px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-cobalt hover:bg-sky transition-colors"
+              >
+                See full audit
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

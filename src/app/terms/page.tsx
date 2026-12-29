@@ -1,44 +1,42 @@
 import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/content/site';
-import { SteppedLabel } from '@/components/ui/SteppedLabel';
 
 export const metadata: Metadata = {
   title: 'Terms',
-  description: `Simple terms for using the ${SITE_CONFIG.name} website and free check-up.`,
+  description: `Simple draft terms for ${SITE_CONFIG.name}.`,
 };
 
 export default function TermsPage() {
   return (
-    <section className="bg-offwhite text-ink py-16 sm:py-24">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="space-y-4">
-          <SteppedLabel tone="ink">Draft · To review before launch</SteppedLabel>
-          <h1 className="headline-tight text-4xl sm:text-5xl text-ink">Terms</h1>
-          <p className="text-sm text-soft-ink">Last updated: December 2026</p>
+    <section className="bg-paper text-ink py-16 sm:py-24">
+      <div className="mx-auto max-w-2xl px-5 sm:px-8 space-y-8">
+        <div className="space-y-3">
+          <span className="inline-block rounded-full bg-sky px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-cobalt">
+            Draft · Review before launch
+          </span>
+          <h1 className="font-display text-5xl sm:text-6xl text-ink">Terms</h1>
         </div>
 
-        <div className="space-y-6 text-base text-soft-ink leading-[1.6]">
+        <div className="space-y-6 text-base text-graphite leading-[1.6]">
           <div className="space-y-2">
-            <h2 className="text-xl font-bold text-ink">The free check-up</h2>
+            <h2 className="text-lg font-bold text-ink">The free 20-minute check-up</h2>
             <p>
-              The 20-minute check-up comes with no obligation to hire{' '}
-              {SITE_CONFIG.name}. Any suggestion shared during the session is yours to
-              keep and use.
+              There is no obligation to hire {SITE_CONFIG.name}. Any suggestion shared
+              during the call is yours to keep.
             </p>
           </div>
-
           <div className="space-y-2">
-            <h2 className="text-xl font-bold text-ink">Sample work</h2>
+            <h2 className="text-lg font-bold text-ink">Sample work</h2>
             <p>
-              Examples labeled as sample work feature fictional shops created to show
-              our style and tone. They are not real client case studies.
+              paanch minit is a fictional brand created to show our creative approach.
+              Its prices and characters are made up, and the food photos were made with
+              AI.
             </p>
           </div>
-
           <div className="space-y-2">
-            <h2 className="text-xl font-bold text-ink">Brand assets</h2>
+            <h2 className="text-lg font-bold text-ink">Brand assets</h2>
             <p>
-              The {SITE_CONFIG.name} name, logo, eye mark, and saaz mascot belong to{' '}
+              The {SITE_CONFIG.name} name, logo, pixel eye, and saaz character belong to{' '}
               {SITE_CONFIG.name}. Please do not reuse or alter them without permission.
             </p>
           </div>

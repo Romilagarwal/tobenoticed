@@ -4,142 +4,155 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS, SITE_CONFIG } from '@/content/site';
-import { SteppedButton } from '@/components/ui/SteppedButton';
+import { NAV_LINKS, SITE_CONFIG } from '@/content/site';
+import { PixelEye } from '@/components/ui/PixelEye';
+import { MagneticButton } from '@/components/ui/MagneticButton';
 import { cn } from '@/lib/utils';
 
 export function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-      }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
     };
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
   }, [menuOpen]);
 
   return (
-    <header
-      className={cn(
-        'sticky top-0 z-50 w-full transition-colors duration-200',
-        scrolled || menuOpen
-          ? 'bg-ink/95 backdrop-blur-sm border-b border-cap-grey/15'
-          : 'bg-ink border-b border-transparent',
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          onClick={() => setMenuOpen(false)}
-          aria-label="tobenoticed home"
-          className="inline-flex items-center shrink-0"
-        >
-          <Image
-            src="/brand/wordmark-for-dark.svg"
-            alt={SITE_CONFIG.name}
-            width={136}
-            height={28}
-            priority
-            unoptimized
-            className="h-6 sm:h-7 w-auto"
-          />
-        </Link>
+    <>
+      <header className="sticky top-0 z-50 w-full bg-paper/95 border-b border-line">
+        <div className="mx-auto flex h-[72px] max-w-[1360px] items-center justify-between px-5 sm:px-8 lg:px-10">
+          <div className="flex items-center gap-8 lg:gap-10">
+            <Link
+              href="/"
+              onClick={() => setMenuOpen(false)}
+              aria-label="tobenoticed home"
+              className="inline-flex items-center shrink-0"
+            >
+              <Image
+                src="/brand/wordmark-for-light.svg"
+                alt={SITE_CONFIG.name}
+                width={136}
+                height={28}
+                priority
+                unoptimized
+                className="h-6 sm:h-7 w-auto"
+              />
+            </Link>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
-          {NAV_ITEMS.map((item) => {
-            const isActive = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  'text-sm font-medium transition-colors',
-                  isActive ? 'text-offwhite' : 'text-cap-grey hover:text-offwhite',
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-          {scrolled || pathname !== '/' ? (
-            <SteppedButton href="/free-check-up" size="sm">
-              {SITE_CONFIG.primaryCtaLabel}
-            </SteppedButton>
-          ) : null}
-        </nav>
-
-        <button
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex md:hidden h-10 w-10 items-center justify-center text-offwhite cursor-pointer"
-        >
-          {menuOpen ? (
-            <X className="h-6 w-6" aria-hidden="true" />
-          ) : (
-            <Menu className="h-6 w-6" aria-hidden="true" />
-          )}
-        </button>
-      </div>
-
-      <AnimatePresence>
-        {menuOpen ? (
-          <motion.nav
-            id="mobile-menu"
-            aria-label="Mobile navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-cap-grey/15 bg-ink shadow-2xl md:hidden"
-          >
-            <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 pt-5 pb-7">
-              {NAV_ITEMS.map((item) => {
-                const isActive = pathname === item.href;
+            <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
+              {NAV_LINKS.map((link) => {
+                const active =
+                  pathname === link.href ||
+                  (link.href.startsWith('/work') && pathname.startsWith('/work'));
                 return (
                   <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
+                    key={link.href}
+                    href={link.href}
                     className={cn(
-                      'py-3 text-lg font-semibold tracking-[-0.02em] border-b border-cap-grey/10',
-                      isActive ? 'text-offwhite' : 'text-cap-grey hover:text-offwhite',
+                      'text-xs font-semibold uppercase tracking-[0.12em] transition-colors',
+                      active
+                        ? 'text-cobalt'
+                        : 'text-graphite hover:text-ink',
                     )}
                   >
-                    {item.label}
+                    {link.label}
                   </Link>
                 );
               })}
-              <SteppedButton
-                href="/free-check-up"
-                onClick={() => setMenuOpen(false)}
-                className="mt-4 w-full"
-              >
-                {SITE_CONFIG.primaryCtaLabel}
-              </SteppedButton>
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:block">
+              <MagneticButton href="/#check" size="sm">
+                Check my business
+              </MagneticButton>
             </div>
-          </motion.nav>
-        ) : null}
-      </AnimatePresence>
-    </header>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="eye-menu"
+              aria-label={menuOpen ? 'Close menu' : 'Look around menu'}
+              className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-paper px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink hover:border-cobalt transition-colors cursor-pointer"
+            >
+              <PixelEye
+                size={22}
+                tone="on-light"
+                trackPointer={!menuOpen}
+                className={cn(
+                  'transition-transform duration-200',
+                  menuOpen && 'scale-y-[0.22]',
+                )}
+              />
+              <span className="hidden sm:inline">{menuOpen ? 'Close' : 'Look around'}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {menuOpen ? (
+        <div
+          id="eye-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+          className="fixed inset-0 z-40 flex flex-col justify-between bg-cobalt text-paper pt-28 pb-10 px-6 sm:px-10 lg:px-14"
+        >
+          <nav className="mx-auto flex w-full max-w-[1280px] flex-col gap-3">
+            <Link
+              href="/"
+              onClick={() => setMenuOpen(false)}
+              className="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.98] hover:italic transition-all"
+            >
+              Home
+            </Link>
+            <Link
+              href="/work/paanch-minit"
+              onClick={() => setMenuOpen(false)}
+              className="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.98] hover:italic transition-all"
+            >
+              Sample Work
+            </Link>
+            <Link
+              href="/audit"
+              onClick={() => setMenuOpen(false)}
+              className="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.98] hover:italic transition-all"
+            >
+              The 6-Point Audit
+            </Link>
+            <Link
+              href="/contact"
+              onClick={() => setMenuOpen(false)}
+              className="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.98] hover:italic transition-all"
+            >
+              Contact
+            </Link>
+          </nav>
+
+          <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-t border-paper/25 pt-6 text-sm text-paper/90">
+            <p>{SITE_CONFIG.tagline}</p>
+            <div className="flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.12em]">
+              <Link href="/privacy" onClick={() => setMenuOpen(false)} className="hover:underline">
+                Privacy
+              </Link>
+              <Link href="/terms" onClick={() => setMenuOpen(false)} className="hover:underline">
+                Terms
+              </Link>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }

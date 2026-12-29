@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = "tobenoticed — Your product is good. Let's get it noticed.";
+export const alt = 'tobenoticed — You make the product. We get it noticed.';
 export const size = {
   width: 1200,
   height: 630,
@@ -17,97 +17,58 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#111116',
+          backgroundColor: '#FFFFFF',
           padding: '72px',
-          color: '#F2F1EC',
+          color: '#0D0F16',
           fontFamily: 'sans-serif',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '16px',
-          }}
-        >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <div
             style={{
               backgroundColor: '#2A5FD8',
-              color: '#F2F1EC',
-              padding: '10px 20px',
-              fontSize: '28px',
+              color: '#FFFFFF',
+              padding: '10px 18px',
+              fontSize: '30px',
               fontWeight: 800,
-              letterSpacing: '-0.03em',
             }}
           >
             to
           </div>
-          <div
-            style={{
-              fontSize: '36px',
-              fontWeight: 800,
-              letterSpacing: '-0.03em',
-            }}
-          >
+          <div style={{ fontSize: '38px', fontWeight: 800, letterSpacing: '-0.03em' }}>
             benoticed
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '24px',
-            maxWidth: '900px',
-          }}
-        >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '940px' }}>
           <div
             style={{
-              fontSize: '78px',
+              fontSize: '82px',
               fontWeight: 800,
-              lineHeight: 1.0,
+              lineHeight: 0.98,
               letterSpacing: '-0.035em',
             }}
           >
-            Your product is good. Let&apos;s get it noticed.
+            You make the product. We get it noticed.
           </div>
-          <div
-            style={{
-              fontSize: '30px',
-              color: '#D3D3D2',
-              lineHeight: 1.35,
-            }}
-          >
-            Simple marketing and smart AI for good businesses in India.
+          <div style={{ fontSize: '30px', color: '#505666' }}>
+            Story, creatives and selling for brands that deserve a second look.
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div
             style={{
               backgroundColor: '#2A5FD8',
-              color: '#F2F1EC',
-              padding: '16px 28px',
+              color: '#FFFFFF',
+              padding: '16px 30px',
               fontSize: '26px',
               fontWeight: 700,
             }}
           >
-            Get a free 20-minute check-up
+            Free 20-minute check-up
           </div>
-          <div
-            style={{
-              fontSize: '24px',
-              color: '#D3D3D2',
-            }}
-          >
-            tobenoticed.in
-          </div>
+          <div style={{ fontSize: '24px', color: '#505666' }}>tobenoticed</div>
         </div>
       </div>
     ),

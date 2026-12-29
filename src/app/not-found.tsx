@@ -1,41 +1,39 @@
-import { SAAZ_LINES } from '@/content/saaz';
-import { SteppedButton } from '@/components/ui/SteppedButton';
-import { SteppedLabel } from '@/components/ui/SteppedLabel';
+import { MagneticButton } from '@/components/ui/MagneticButton';
 import { SaazSprite } from '@/components/saaz/SaazSprite';
 
 export default function NotFound() {
   return (
-    <section className="bg-ink text-offwhite py-12 sm:py-16">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center space-y-6">
-        <SteppedLabel tone="blue">404</SteppedLabel>
+    <section className="bg-paper text-ink py-16 sm:py-24">
+      <div className="mx-auto max-w-2xl px-5 sm:px-8 flex flex-col items-center text-center space-y-6">
+        <span className="rounded-full bg-sky px-3.5 py-1 text-xs font-bold uppercase tracking-[0.1em] text-cobalt">
+          404
+        </span>
 
-        <div className="w-44 sm:w-52">
+        <div className="w-48 sm:w-56">
           <SaazSprite
             kind="pose"
             name="shrug"
-            variant="outlined"
+            variant="plain"
             priority
             alt="saaz shrugging at a missing page"
             className="w-full"
           />
         </div>
 
-        <div className="space-y-3">
-          <h1 className="headline-tight text-4xl sm:text-5xl text-offwhite">
-            {SAAZ_LINES.notFound}
-          </h1>
-          <p className="text-base text-cap-grey max-w-md mx-auto leading-[1.45]">
-            That link does not exist. Let&apos;s get you back to the parts that work.
-          </p>
-        </div>
+        <h1 className="font-display text-4xl sm:text-6xl leading-[0.98] text-ink">
+          This page didn&apos;t get <span className="italic text-cobalt">noticed.</span>
+        </h1>
+        <p className="text-base text-graphite max-w-sm">
+          Calm down — the rest of the site works fine.
+        </p>
 
-        <div className="flex flex-col sm:flex-row gap-3">
-          <SteppedButton href="/" size="lg">
-            Back to home
-          </SteppedButton>
-          <SteppedButton href="/free-check-up" variant="offwhite" size="lg">
-            Get a free check-up
-          </SteppedButton>
+        <div className="flex flex-wrap justify-center gap-3 pt-2">
+          <MagneticButton href="/" size="lg">
+            Back home
+          </MagneticButton>
+          <MagneticButton href="/audit" tone="outline" size="lg">
+            See the audit
+          </MagneticButton>
         </div>
       </div>
     </section>
