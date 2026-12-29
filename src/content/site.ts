@@ -150,37 +150,6 @@ export const CALL_TIMELINE = [
   { minutes: '17–20', step: 'Agree the next step and a date' },
 ] as const;
 
-export const SELF_CHECK_ITEMS = [
-  {
-    id: 'order',
-    label: 'I can order in a few taps and see the price.',
-    fix: 'Make ordering and prices obvious on the first screen.',
-  },
-  {
-    id: 'trust',
-    label: 'There are real photos and real reviews.',
-    fix: 'Replace generic or unclear visuals with real product proof.',
-  },
-  {
-    id: 'find',
-    label: 'You show up when someone searches.',
-    fix: 'Fix your Google listing, bio link, and search basics.',
-  },
-  {
-    id: 'return',
-    label: 'Old customers hear from you again.',
-    fix: 'Set up simple WhatsApp follow-ups so buyers come back.',
-  },
-] as const;
-
-export const SELF_CHECK_SIGNS: Record<number, string> = {
-  0: 'Good. Nowhere to go but up.',
-  1: 'One down. Three leaks.',
-  2: 'Half open. Half hidden.',
-  3: 'So close it hurts.',
-  4: "Fine. Now let's get you seen.",
-};
-
 export const PAANCH_MINIT_SLIDES = [
   {
     id: 'idea',
