@@ -177,7 +177,6 @@ export function SampleWorkScene() {
             <Link
               key={slide.id}
               href="/work/paanch-minit"
-              data-cursor="OPEN"
               className="film-card group relative flex flex-col justify-between w-[80vw] sm:w-[360px] md:w-[400px] lg:w-[420px] shrink-0 overflow-hidden rounded-[1.75rem] border border-paper/15 bg-ink-soft will-change-transform"
             >
               <div className="relative h-[42svh] sm:h-[46svh] max-h-[420px] min-h-[240px] w-full overflow-hidden bg-[#141721]">
@@ -208,7 +207,6 @@ export function SampleWorkScene() {
 
           <Link
             href="/work/paanch-minit"
-            data-cursor="OPEN"
             className="film-card group flex flex-col justify-between w-[78vw] sm:w-[340px] md:w-[380px] shrink-0 rounded-[1.75rem] bg-cobalt p-7 sm:p-9 text-paper shadow-[0_24px_60px_rgba(42,95,216,0.4)] will-change-transform"
           >
             <div className="space-y-4">
@@ -248,7 +246,6 @@ export function SampleWorkScene() {
           </p>
           <Link
             href="/work/paanch-minit"
-            data-cursor="OPEN"
             className="text-[11px] font-bold uppercase tracking-[0.12em] text-sky hover:text-paper transition-colors"
           >
             Jump to full case →
