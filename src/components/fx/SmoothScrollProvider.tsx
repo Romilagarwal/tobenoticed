@@ -32,7 +32,11 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener('load', onLoad, { once: true });
+
     return () => {
+      window.removeEventListener('load', onLoad);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
