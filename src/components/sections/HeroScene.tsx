@@ -9,7 +9,6 @@ import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/content/site';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { SaazSprite } from '@/components/saaz/SaazSprite';
-import { DraggableSticker } from '@/components/fx/DraggableSticker';
 import { cn } from '@/lib/utils';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -72,9 +71,9 @@ export function HeroScene() {
       });
 
       gsap.to('.hero-scatter-1', {
-        x: -90,
-        y: -110,
-        rotation: -22,
+        x: -72,
+        y: -86,
+        rotation: -6,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -84,21 +83,9 @@ export function HeroScene() {
         },
       });
       gsap.to('.hero-scatter-2', {
-        x: 110,
-        y: -90,
-        rotation: 26,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.7,
-        },
-      });
-      gsap.to('.hero-scatter-3', {
-        x: 80,
-        y: 120,
-        rotation: -18,
+        x: 84,
+        y: -64,
+        rotation: 6,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -198,13 +185,12 @@ export function HeroScene() {
             </p>
 
             <div className="hero-left-in flex flex-wrap items-center gap-3.5 pt-2">
-              <MagneticButton href="/#check" size="lg" data-cursor="CHECK">
-                Check my business
+              <MagneticButton href="/audit" size="lg">
+                See the 6-point audit
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </MagneticButton>
               <Link
                 href="/work/paanch-minit"
-                data-cursor="OPEN"
                 className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-ink hover:text-cobalt transition-colors"
               >
                 See sample work
@@ -214,33 +200,19 @@ export function HeroScene() {
           </div>
 
           <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
-            <div className="hero-scatter-1 hidden sm:block absolute -top-6 left-2 lg:-left-6 z-30">
+            <div className="hero-scatter-1 hidden sm:block absolute -top-5 left-2 lg:-left-4 z-30 pointer-events-none">
               <div className="hero-fly-chip">
-                <DraggableSticker baseRotate={-9}>
-                  <span className="inline-block rounded-full bg-ink px-4 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-paper shadow-lg">
-                    Audit first
-                  </span>
-                </DraggableSticker>
+                <span className="inline-block rounded-full bg-ink px-4 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-paper shadow-lg">
+                  Audit first
+                </span>
               </div>
             </div>
 
-            <div className="hero-scatter-2 hidden sm:block absolute top-14 -right-2 lg:-right-6 z-30">
+            <div className="hero-scatter-2 hidden sm:block absolute top-14 -right-2 lg:-right-5 z-30 pointer-events-none">
               <div className="hero-fly-chip">
-                <DraggableSticker baseRotate={8}>
-                  <span className="stepped-pill inline-block bg-cobalt px-4 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-paper shadow-lg">
-                    20 min · Free
-                  </span>
-                </DraggableSticker>
-              </div>
-            </div>
-
-            <div className="hero-scatter-3 hidden sm:block absolute -bottom-5 right-14 z-30">
-              <div className="hero-fly-chip">
-                <DraggableSticker baseRotate={-5}>
-                  <span className="inline-block rounded-full border border-cobalt/30 bg-sky px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-cobalt shadow-md">
-                    Story · Creatives · Selling
-                  </span>
-                </DraggableSticker>
+                <span className="stepped-pill inline-block bg-cobalt px-4 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-paper shadow-lg">
+                  20 min · Free
+                </span>
               </div>
             </div>
 
@@ -269,7 +241,6 @@ export function HeroScene() {
                 >
                   <Link
                     href="/work/paanch-minit"
-                    data-cursor="OPEN"
                     className="group relative block overflow-hidden rounded-[2rem] bg-ink shadow-[0_30px_70px_rgba(13,15,22,0.22)] aspect-[4/5]"
                     aria-label="Open paanch minit sample campaign"
                   >
