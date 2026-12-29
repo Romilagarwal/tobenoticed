@@ -26,18 +26,27 @@ export function OfferAndAuditScene() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.from('.offer-left-panel', {
-        x: -36,
+        x: -64,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.72,
         ease: 'power3.out',
         scrollTrigger: { trigger: sectionRef.current, start: 'top 76%' },
       });
-      gsap.from('.offer-file-card', {
-        x: 36,
+      gsap.from('.pillar-row-in', {
+        x: -44,
         opacity: 0,
-        duration: 0.75,
+        duration: 0.6,
         ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 72%' },
+        stagger: 0.1,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 70%' },
+      });
+      gsap.from('.offer-file-card', {
+        x: 68,
+        rotate: 3,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 74%' },
       });
     }, sectionRef);
 
@@ -72,7 +81,7 @@ export function OfferAndAuditScene() {
             {PILLARS.map((pillar) => {
               const isOpen = openPillar === pillar.id;
               return (
-                <div key={pillar.id} className="py-5 sm:py-6">
+                <div key={pillar.id} className="pillar-row-in py-5 sm:py-6">
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -259,8 +268,8 @@ export function OfferAndAuditScene() {
                     key={row.minutes}
                     className="py-3.5 flex items-baseline gap-5 text-sm sm:text-[15px]"
                   >
-                    <span className="w-16 shrink-0 font-bold tabular-nums text-paper">
-                      {row.minutes}m
+                    <span className="w-20 shrink-0 font-bold tabular-nums text-paper">
+                      {row.minutes} min
                     </span>
                     <span className="text-paper/95 leading-snug">{row.step}</span>
                   </div>
@@ -270,7 +279,7 @@ export function OfferAndAuditScene() {
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
               <p className="text-xs text-paper/85 max-w-xs">
-                Only what we saw ourselves. Never guess lost sales.
+                Only what we saw ourselves. We never guess lost sales.
               </p>
               <Link
                 href="/audit"
