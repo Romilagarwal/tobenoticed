@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { ArrowRight } from 'lucide-react';
 import {
   AUDIT_AREAS,
   CALL_TIMELINE,
   PRIORITY_ORDER,
 } from '@/content/site';
-import { SelfCheckScene } from '@/components/sections/SelfCheckScene';
+import { MagneticButton } from '@/components/ui/MagneticButton';
 
 export const metadata: Metadata = {
   title: 'The 6-Point Audit',
@@ -99,7 +100,27 @@ export default function AuditPage() {
         </div>
       </section>
 
-      <SelfCheckScene />
+      <section className="bg-ice text-ink py-16 sm:py-24 border-t border-line">
+        <div className="mx-auto max-w-[960px] px-5 sm:px-8 text-center space-y-6">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-cobalt">
+            Ready when you are
+          </p>
+          <h2 className="font-display text-4xl sm:text-6xl leading-[0.96] text-ink">
+            Send your shop name and say{' '}
+            <span className="italic text-cobalt">&ldquo;audit this shop.&rdquo;</span>
+          </h2>
+          <p className="text-base text-graphite max-w-md mx-auto">
+            We look properly before replying. The 20-minute call and one 15-minute fix
+            are free to keep.
+          </p>
+          <div className="pt-2">
+            <MagneticButton href="/contact" size="lg">
+              Request a free check-up
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </MagneticButton>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
