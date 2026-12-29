@@ -4,11 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/content/site';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { SaazSprite } from '@/components/saaz/SaazSprite';
 import { cn } from '@/lib/utils';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const HERO_FRAMES = [
   { src: '/work/paanch-minit/01-cover.webp', label: 'paanch minit · Cover' },
@@ -31,25 +34,46 @@ export function HeroScene() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.from('.hero-left-in', {
-        x: -36,
+        x: -60,
         opacity: 0,
-        duration: 0.72,
+        duration: 0.78,
         ease: 'power3.out',
-        stagger: 0.08,
+        stagger: 0.09,
       });
       gsap.from('.hero-right-in', {
-        x: 42,
+        x: 72,
+        rotate: 4,
         opacity: 0,
-        duration: 0.8,
+        duration: 0.85,
         ease: 'power3.out',
         delay: 0.08,
       });
       gsap.from('.hero-saaz-in', {
-        y: 28,
+        x: -36,
+        y: 36,
         opacity: 0,
-        duration: 0.7,
-        ease: 'power3.out',
-        delay: 0.28,
+        duration: 0.75,
+        ease: 'back.out(1.4)',
+        delay: 0.3,
+      });
+      gsap.from('.hero-sticker', {
+        scale: 0.5,
+        rotation: -14,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'back.out(1.8)',
+        stagger: 0.1,
+        delay: 0.42,
+      });
+      gsap.to('.hero-right-in', {
+        yPercent: -6,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
       });
     }, sectionRef);
 
@@ -97,6 +121,20 @@ export function HeroScene() {
           </div>
 
           <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
+            <span
+              aria-hidden="true"
+              className="hero-sticker animate-v4-float hidden sm:inline-block absolute -top-4 left-4 lg:-left-2 z-20 rounded-full bg-ink px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-paper -rotate-6 shadow-md"
+            >
+              Audit first
+            </span>
+            <span
+              aria-hidden="true"
+              className="hero-sticker animate-v4-float hidden sm:inline-block absolute top-14 -right-2 lg:-right-5 z-20 stepped-pill bg-cobalt px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-paper rotate-6 shadow-md"
+              style={{ animationDelay: '1.2s' }}
+            >
+              20 min · Free
+            </span>
+
             <div className="hero-saaz-in hidden sm:block absolute -left-4 md:-left-6 lg:-left-10 bottom-6 z-20 w-[108px] md:w-[126px] pointer-events-none">
               <SaazSprite
                 kind="pose"
