@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import { SITE_CONFIG } from '@/content/site';
 import { SmoothScrollProvider } from '@/components/fx/SmoothScrollProvider';
 import { TabTitleWatcher } from '@/components/fx/TabTitleWatcher';
+import { IntroCurtain } from '@/components/fx/IntroCurtain';
+import { CustomCursor } from '@/components/fx/CustomCursor';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import './globals.css';
@@ -79,6 +81,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
           Skip to content
         </a>
         <TabTitleWatcher />
+        <IntroCurtain />
+        <CustomCursor />
         <SmoothScrollProvider>
           <Navbar />
           <main id="main-content" className="flex-1">
