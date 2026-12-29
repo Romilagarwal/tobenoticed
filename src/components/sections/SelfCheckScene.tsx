@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check, MessageCircle } from 'lucide-react';
 import {
   SELF_CHECK_ITEMS,
@@ -12,11 +14,47 @@ import { MagneticButton } from '@/components/ui/MagneticButton';
 import { buildWhatsAppUrl, cn } from '@/lib/utils';
 import { trackCheckup } from '@/lib/analytics';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function SelfCheckScene() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
   const [business, setBusiness] = useState('');
   const [city, setCity] = useState('');
   const [sentNotice, setSentNotice] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = gsap.context(() => {
+      gsap.from('.check-head-in', {
+        x: -50,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power3.out',
+        stagger: 0.08,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 78%' },
+      });
+      gsap.from('.check-row-in', {
+        x: -44,
+        opacity: 0,
+        duration: 0.55,
+        ease: 'power3.out',
+        stagger: 0.08,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 72%' },
+      });
+      gsap.from('.check-saaz-in', {
+        x: 68,
+        y: 36,
+        rotate: 4,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'back.out(1.4)',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 74%' },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const score = checkedIds.length;
   const signText = SELF_CHECK_SIGNS[score] ?? '';
@@ -47,12 +85,13 @@ export function SelfCheckScene() {
 
   return (
     <section
+      ref={sectionRef}
       id="check"
-      className="bg-ice text-ink py-20 sm:py-28 lg:py-32 border-y border-line overflow-x-clip"
+      className="bg-ice text-ink py-20 sm:py-28 lg:py-32 border-y border-line overflow-hidden"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7 space-y-7">
-          <div className="space-y-3">
+          <div className="check-head-in space-y-3">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-cobalt">
               Check your business
             </p>
@@ -76,7 +115,7 @@ export function SelfCheckScene() {
                   aria-checked={checked}
                   onClick={() => toggle(item.id)}
                   className={cn(
-                    'w-full flex items-center gap-4 rounded-2xl border px-5 py-4 text-left transition-colors cursor-pointer',
+                    'check-row-in w-full flex items-center gap-4 rounded-2xl border px-5 py-4 text-left transition-colors cursor-pointer',
                     checked
                       ? 'bg-cobalt border-cobalt text-paper'
                       : 'bg-paper border-line text-ink hover:border-cobalt/50',
@@ -166,7 +205,7 @@ export function SelfCheckScene() {
         </div>
 
         <div className="lg:col-span-5 flex flex-col items-center justify-center">
-          <div className="relative w-[260px] sm:w-[300px] lg:w-[320px] select-none">
+          <div className="check-saaz-in relative w-[260px] sm:w-[300px] lg:w-[320px] select-none">
             <SaazSprite
               kind="pose"
               name={sentNotice ? 'cap-tip' : 'holding-blank-sign'}
